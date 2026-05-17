@@ -1,0 +1,168 @@
+# Дашборд: Скорость предсказания модели (model_prediction_duration_seconds)
+#
+# Запуск (после prometheus.yaml):
+#   docker compose -f prometheus.yaml -f grafana.yaml up -d
+# UI Grafana: http://localhost:3000  (admin / hw8)
+
+services:
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: hw8-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: hw8
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    configs:
+      - source: grafana_datasource
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+      - source: grafana_dashboard_provider
+        target: /etc/grafana/provisioning/dashboards/default.yml
+      - source: prediction_speed_dashboard
+        target: /var/lib/grafana/dashboards/prediction_speed.json
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    external: true
+    name: monitoring
+
+configs:
+  grafana_datasource:
+    content: |
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          uid: prometheus
+          access: proxy
+          url: http://prometheus:9090
+          isDefault: true
+          editable: false
+
+  grafana_dashboard_provider:
+    content: |
+      apiVersion: 1
+      providers:
+        - name: hw8
+          orgId: 1
+          folder: HW8
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards
+
+  prediction_speed_dashboard:
+    content: |
+      {
+        "uid": "hw8-prediction-speed",
+        "title": "HW8 — Скорость предсказания модели",
+        "tags": ["hw8", "ml", "prediction_speed"],
+        "timezone": "browser",
+        "schemaVersion": 39,
+        "version": 1,
+        "refresh": "10s",
+        "time": { "from": "now-6h", "to": "now" },
+        "panels": [
+          {
+            "id": 1,
+            "title": "Латентность инференса (p50 / p95)",
+            "description": "Скорость предсказания: чем ниже, тем быстрее модель",
+            "type": "timeseries",
+            "gridPos": { "h": 9, "w": 24, "x": 0, "y": 0 },
+            "datasource": { "type": "prometheus", "uid": "prometheus" },
+            "fieldConfig": {
+              "defaults": {
+                "unit": "s",
+                "decimals": 3,
+                "custom": { "drawStyle": "line", "lineWidth": 2 }
+              },
+              "overrides": [
+                {
+                  "matcher": { "id": "byName", "options": "p95" },
+                  "properties": [
+                    { "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }
+                  ]
+                }
+              ]
+            },
+            "targets": [
+              {
+                "refId": "A",
+                "expr": "model:prediction_duration_seconds:p50",
+                "legendFormat": "p50"
+              },
+              {
+                "refId": "B",
+                "expr": "model:prediction_duration_seconds:p95",
+                "legendFormat": "p95"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Среднее время предсказания",
+            "type": "timeseries",
+            "gridPos": { "h": 8, "w": 12, "x": 0, "y": 9 },
+            "datasource": { "type": "prometheus", "uid": "prometheus" },
+            "fieldConfig": {
+              "defaults": { "unit": "s", "decimals": 3 }
+            },
+            "targets": [
+              {
+                "refId": "A",
+                "expr": "rate(model_prediction_duration_seconds_sum[5m]) / rate(model_prediction_duration_seconds_count[5m])",
+                "legendFormat": "mean"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Количество предсказаний / сек",
+            "type": "timeseries",
+            "gridPos": { "h": 8, "w": 12, "x": 12, "y": 9 },
+            "datasource": { "type": "prometheus", "uid": "prometheus" },
+            "fieldConfig": {
+              "defaults": { "unit": "ops", "decimals": 2 }
+            },
+            "targets": [
+              {
+                "refId": "A",
+                "expr": "sum(rate(model_prediction_duration_seconds_count[5m]))",
+                "legendFormat": "predictions/s"
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Порог алерта p95 (250 ms)",
+            "type": "timeseries",
+            "gridPos": { "h": 6, "w": 24, "x": 0, "y": 17 },
+            "datasource": { "type": "prometheus", "uid": "prometheus" },
+            "fieldConfig": {
+              "defaults": { "unit": "s", "decimals": 3 }
+            },
+            "targets": [
+              {
+                "refId": "A",
+                "expr": "model:prediction_duration_seconds:p95",
+                "legendFormat": "p95"
+              }
+            ],
+            "options": {
+              "legend": { "displayMode": "list", "placement": "bottom" }
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                { "color": "green", "value": null },
+                { "color": "yellow", "value": 0.25 },
+                { "color": "red", "value": 0.5 }
+              ]
+            }
+          }
+        ]
+      }

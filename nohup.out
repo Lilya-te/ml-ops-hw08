@@ -1,0 +1,60 @@
+Installing Java JRE 17 at /Users/l.tereshchenkova/.pyenv/versions/3.12.12/lib/python3.12/site-packages/dqops/jre17
+  ___     ___     ___
+ |   \   / _ \   / _ \   _ __   ___
+ | |) | | (_) | | (_) | | '_ \ (_-<
+ |___/   \__\_\  \___/  | .__/ /__/
+                        |_|
+ :: DQOps Data Quality Operations Center ::    (v1.13.1)
+
+Initialize a DQOps user home at /Users/l.tereshchenkova/MIPT/semester-2/courses/ml-ops/homeworks/HW_08 [Y,n]: java.lang.IllegalStateException: Failed to execute CommandLineRunner
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:777)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:758)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:322)
+	at com.dqops.cli.CliApplication.main(CliApplication.java:144)
+Caused by: java.util.NoSuchElementException: No line found
+	at java.base/java.util.Scanner.nextLine(Unknown Source)
+	at com.dqops.cli.terminal.TerminalReaderSystemImpl.readLine(TerminalReaderSystemImpl.java:41)
+	at com.dqops.cli.terminal.TerminalReaderAbstract.promptBoolean(TerminalReaderAbstract.java:211)
+	at com.dqops.metadata.storage.localfiles.userhome.LocalUserHomeCreatorImpl.ensureDefaultUserHomeIsInitialized(LocalUserHomeCreatorImpl.java:451)
+	at com.dqops.cli.CliInitializerImpl.initializeApp(CliInitializerImpl.java:266)
+	at com.dqops.cli.commands.CliMainCommandRunner.run(CliMainCommandRunner.java:63)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:774)
+	... 3 more
+  ___     ___     ___
+ |   \   / _ \   / _ \   _ __   ___
+ | |) | | (_) | | (_) | | '_ \ (_-<
+ |___/   \__\_\  \___/  | .__/ /__/
+                        |_|
+ :: DQOps Data Quality Operations Center ::    (v1.13.1)
+
+org.springframework.beans.factory.BeanCreationNotAllowedException: Error creating bean with name 'dqoShellRunner': Singleton bean creation not allowed while singletons of this factory are in destruction (Do not request a bean from a BeanFactory in a destroy method implementation!)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:220)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeansOfType(DefaultListableBeanFactory.java:663)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeansOfType(DefaultListableBeanFactory.java:651)
+	at org.springframework.context.support.AbstractApplicationContext.getBeansOfType(AbstractApplicationContext.java:1304)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:750)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:322)
+	at com.dqops.cli.CliApplication.main(CliApplication.java:144)
+  ___     ___     ___
+ |   \   / _ \   / _ \   _ __   ___
+ | |) | | (_) | | (_) | | '_ \ (_-<
+ |___/   \__\_\  \___/  | .__/ /__/
+                        |_|
+ :: DQOps Data Quality Operations Center ::    (v1.13.1)
+
+Initialize a DQOps user home at /Users/l.tereshchenkova/MIPT/semester-2/courses/ml-ops/homeworks/HW_08 [Y,n]: java.lang.IllegalStateException: Failed to execute CommandLineRunner
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:777)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:758)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:322)
+	at com.dqops.cli.CliApplication.main(CliApplication.java:144)
+Caused by: java.util.NoSuchElementException: No line found
+	at java.base/java.util.Scanner.nextLine(Unknown Source)
+	at com.dqops.cli.terminal.TerminalReaderSystemImpl.readLine(TerminalReaderSystemImpl.java:41)
+	at com.dqops.cli.terminal.TerminalReaderAbstract.promptBoolean(TerminalReaderAbstract.java:211)
+	at com.dqops.metadata.storage.localfiles.userhome.LocalUserHomeCreatorImpl.ensureDefaultUserHomeIsInitialized(LocalUserHomeCreatorImpl.java:451)
+	at com.dqops.cli.CliInitializerImpl.initializeApp(CliInitializerImpl.java:266)
+	at com.dqops.cli.commands.CliMainCommandRunner.run(CliMainCommandRunner.java:63)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:774)
+	... 3 more
